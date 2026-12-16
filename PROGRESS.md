@@ -1,6 +1,6 @@
 # Desi Renaissance integration
 
-The homepage now uses the two responsive intro cuts, ticket artwork, 22 compressed user photos and 21 previous sponsor logos. The category routes retain their interactive detail pages. Both days include both categories.
+The homepage now uses the two responsive intro cuts, ticket artwork, 22 compressed user photos and 19 previous sponsor logos. The category routes retain their interactive detail pages. Both days include both categories.
 
 The Sports route now uses ఆట FM. Its nine stations share the festival event records. The ticket transition and tuning controls support reduced motion.
 

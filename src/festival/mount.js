@@ -321,7 +321,6 @@ export function mountFestival(root, playIntro, openCategory, section) {
     'LVS',
     'ACE Engineering Academy',
     'Vivek Info',
-    'Sharma Xerox',
     'Break Time Canteen',
     'One Stop Restaurant',
     'CodeTantra',
@@ -330,7 +329,6 @@ export function mountFestival(root, playIntro, openCategory, section) {
     'KS Bakers',
     'UltraTech Cement',
     'iDream Media',
-    'Reach Crew',
   ];
   const logos = [
     '/festival/previous/01.png',
@@ -350,7 +348,6 @@ export function mountFestival(root, playIntro, openCategory, section) {
     '/festival/previous/09.png',
     '/festival/previous/10.png',
     '/festival/previous/11.png',
-    '/festival/previous/12.png',
     '/festival/previous/13.png',
     '/festival/previous/14.png',
     '/festival/previous/15.png',
@@ -359,13 +356,12 @@ export function mountFestival(root, playIntro, openCategory, section) {
     '/festival/previous/18.png',
     '/festival/previous/19.png',
     '/festival/previous/20.png',
-    '/festival/previous/21.png',
   ];
   const entries = names.map((name, i) => ({
     name,
     i,
     src: logos[i],
-    g: [1, 3, 8, 25, 26, 27].findIndex((n) => i < n),
+    g: [1, 3, 8, 24, 25].findIndex((n) => i < n),
   }));
   const pastPanel = $('#past'),
     win = $('#past .window'),

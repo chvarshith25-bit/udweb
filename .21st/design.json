@@ -1,0 +1,108 @@
+{
+  "version": 1,
+  "project": {
+    "name": "udbhav-2k27",
+    "productType": "College festival entrance",
+    "stack": [
+      "react",
+      "tailwind-v4",
+      "vite"
+    ]
+  },
+  "sources": {
+    "tokens": [],
+    "components": [],
+    "assets": [
+      "public/images"
+    ],
+    "instructions": [
+      "AGENTS.md"
+    ]
+  },
+  "design": {
+    "colorMode": "dark",
+    "colors": {
+      "ink": "#171914",
+      "paper": "#f3f2eb",
+      "lime": "#d7f34d",
+      "cultural": "#dbad91",
+      "technical": "#b8c7ec"
+    },
+    "typography": {},
+    "spacing": {},
+    "radius": {},
+    "shadows": {},
+    "motion": {},
+    "density": "unknown"
+  },
+  "components": {
+    "installed": [],
+    "preferredPrimitives": [],
+    "patterns": []
+  },
+  "constraints": {
+    "must": [
+      "Preserve approved intro, shared VJIT header, homepage, Cultural Festival Street and Technical Build Room; Sports Arena Takeover and its own transition are explicitly authorized",
+      "Exactly three primary entrances; sponsors are secondary",
+      "Single-screen homepage with dedicated mobile entrances",
+      "No invented photography, campus geography or sponsorship facts"
+    ],
+    "avoid": [
+      "Component kits",
+      "WebGL",
+      "Continuous decorative loops",
+      "Unrelated stock photography"
+    ]
+  },
+  "decisions": [
+    {
+      "scope": "homepage",
+      "decision": "The Festival Is Yours: one original layered festival ground, spatial category entrances, one active lighting zone, simpler mobile signs and a secondary native sponsor dialog.",
+      "source": "User-supplied Interactive Festival Arena Homepage brief"
+    },
+    {
+      "scope": "cultural",
+      "decision": "The Festival Frequency: three transforming broadcast environments, expressive event indexes, original vector studies and a stage-origin flowing signal transition. Preserve all canonical event facts and native details.",
+      "source": "User-supplied Cultural: The Festival Frequency brief"
+    },
+    {
+      "scope": "cultural",
+      "decision": "The Festival Street supersedes the broadcast concept: one illustrated street, district wayfinding, shared architecture, unique event-poster surfaces and fullscreen details. Cultural-only stage-origin banner transition.",
+      "source": "User-supplied Cultural Festival Street brief"
+    },
+    {
+      "scope": "technical",
+      "decision": "The Invention Engine: bright architectural studio, one persistent 2.5D assembly with four configurations, architectural event labels, pavilion-origin blueprint handoff and distinct native detail openings.",
+      "source": "User-supplied Technical: The Invention Engine brief"
+    },
+    {
+      "scope": "technical",
+      "decision": "The Build Room supersedes Invention Engine: tactile overhead worktable with four recognizable student-maker objects, reserved hover/focus descriptions, clicked-object detail transitions and a full-size vertical mobile workbench.",
+      "source": "User-supplied Technical: The Build Room brief"
+    },
+    {
+      "scope": "sports",
+      "decision": "The Arena Takeover supersedes Road to Glory: one persistent morphing sports floor, nine directly accessible configurations, unboxed wayfinding, full-size mobile arena and independent sport-specific native detail covers.",
+      "source": "User-supplied Sports: The Arena Takeover brief"
+    }
+  ],
+  "evidence": [
+    {
+      "fact": "project.instructions",
+      "source": "AGENTS.md"
+    },
+    {
+      "fact": "project.stack:react",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:tailwind-v4",
+      "source": "package.json"
+    },
+    {
+      "fact": "project.stack:vite",
+      "source": "package.json"
+    }
+  ],
+  "generatedAt": "2026-11-04T16:09:41.805Z"
+}

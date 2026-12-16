@@ -1,0 +1,40 @@
+.fm-entry {display:none}
+.transition-overlay[data-theme='sports'] .fm-entry {
+  display: block;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.fm-backdrop {
+  position: absolute;
+  inset: 0;
+  background: #154739;
+}
+.fm-piece {
+  position: absolute;
+  max-width: none;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 47%,
+    81% 52%,
+    63% 47%,
+    52% 53%,
+    25% 46%,
+    20% 51%,
+    0 48%
+  );
+}
+.fm-piece:last-child {
+  clip-path: polygon(
+    0 47%,
+    20% 50%,
+    25% 45%,
+    52% 52%,
+    63% 46%,
+    81% 51%,
+    100% 46%,
+    100% 100%,
+    0 100%
+  );
+}

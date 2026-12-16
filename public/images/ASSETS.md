@@ -1,0 +1,3 @@
+# Asset provenance
+
+Restored at the user's request: festival-atmosphere.webp and festival-atmosphere-small.webp are the previous AI-generated golden concert concept artwork. They do not depict an actual UDHBHAV event. The homepage carries a concept-visual disclosure and accurate alt text. The previous prepared logo reference is restored at /logos/vjit-logo.webp, displayed with an alpha mask to remove white while retaining original colors. No official approval is assumed. Cricket now has four user-supplied photos documented in events/cricket/ASSETS.md. Other unfilled category/event/gallery slots remain original SVG/CSS; no new imagery was generated. See ../ASSET_GUIDE.md and src/data/assets.js.

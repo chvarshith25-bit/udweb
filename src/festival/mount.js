@@ -147,12 +147,13 @@ export function mountFestival(root, playIntro, openCategory, section) {
   );
   $('#skip').onclick = () => show();
   const soundButton = $('#audio');
-  function updateSound() {
-    video.muted = isMuted();
+  function updateSound(muted = isMuted()) {
+    video.muted = muted;
     soundButton.textContent = video.muted ? 'Unmute' : 'Mute';
   }
   soundButton.onclick = () => {
-    setMuted(!isMuted());
+    // Autoplay can mute playback without changing the saved preference.
+    setMuted(!video.muted);
     updateSound();
   };
   updateSound();
@@ -199,7 +200,7 @@ export function mountFestival(root, playIntro, openCategory, section) {
       if (signal.aborted || home) return;
       if (error.name !== 'NotAllowedError') return show();
       // Keep the film moving until a gesture permits audible playback.
-      video.muted = true;
+      updateSound(true);
       video.play().catch(() => show());
     });
     timeout = setTimeout(() => show(), 12500);

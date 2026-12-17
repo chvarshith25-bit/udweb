@@ -9,3 +9,5 @@ The Cultural route uses పాట Records, fourteen illustrated covers, the Real
 The prior implementation notes are in docs/SESSION_HISTORY.md.
 
 Explicit `.jsx` and `.js` import extensions were added to resolve Windows case-insensitive module resolution collisions, and Cloudflare Pages SPA/caching/Node configuration (`public/_redirects`, `public/_headers`, `.nvmrc`) is ready for deployment.
+
+The poster and /contact share a ticket-style footer with festival email, phone and Instagram links. Intro and FM share a tab-scoped mute preference.

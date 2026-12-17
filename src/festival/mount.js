@@ -1,3 +1,4 @@
+import { isMuted, setMuted, onAudioGesture } from '../sound.js';
 import layout from './layout.html?raw';
 import './fonts.css';
 import { board, act, split } from './board';
@@ -145,10 +146,19 @@ export function mountFestival(root, playIntro, openCategory, section) {
     { signal },
   );
   $('#skip').onclick = () => show();
-  $('#audio').onclick = (e) => {
-    video.muted = !video.muted;
-    e.target.textContent = video.muted ? 'Sound on' : 'Mute';
+  const soundButton = $('#audio');
+  function updateSound() {
+    video.muted = isMuted();
+    soundButton.textContent = video.muted ? 'Unmute' : 'Mute';
+  }
+  soundButton.onclick = () => {
+    setMuted(!isMuted());
+    updateSound();
   };
+  updateSound();
+  onAudioGesture(soundButton, () => {
+    if (!home && video.muted && !isMuted()) updateSound();
+  }, signal);
   video.onended = () => show(true);
   video.onerror = () => show();
   resize();
@@ -185,7 +195,13 @@ export function mountFestival(root, playIntro, openCategory, section) {
   else {
     video.src =
       innerWidth < innerHeight ? '/festival/phone.mp4' : '/festival/laptop.mp4';
-    video.play().catch(() => show());
+    video.play().catch((error) => {
+      if (signal.aborted || home) return;
+      if (error.name !== 'NotAllowedError') return show();
+      // Keep the film moving until a gesture permits audible playback.
+      video.muted = true;
+      video.play().catch(() => show());
+    });
     timeout = setTimeout(() => show(), 12500);
   }
   const photos = [
@@ -445,7 +461,7 @@ export function mountFestival(root, playIntro, openCategory, section) {
   $('#toTop').onclick = () => window.scrollTo(0, 0);
   if (section)
     requestAnimationFrame(() => {
-      if (!signal.aborted) root.getElementById(section)?.scrollIntoView();
+      if (!signal.aborted) root.getElementById(section)?.scrollIntoView({ behavior: 'instant' });
     });
   return () => {
     controller.abort();

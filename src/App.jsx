@@ -16,7 +16,7 @@ export default function App() {
           <a className="skip-link" href="#page-content">
             Skip to content
           </a>
-          {!['/', '/gallery', '/about', '/sports', '/cultural'].includes(
+          {!['/', '/gallery', '/contact', '/about', '/sports', '/cultural'].includes(
             location.pathname,
           ) && <Header pathname={location.pathname} />}
           <div id="page-content">
@@ -30,13 +30,8 @@ export default function App() {
                   element={<HomePage section="gallery" />}
                 />
                 <Route path="/about" element={<HomePage section="about" />} />
-                {['schedule', 'contact'].map((section) => (
-                  <Route
-                    key={section}
-                    path={`/${section}`}
-                    element={<FestivalPage section={section} />}
-                  />
-                ))}
+                <Route path="/contact" element={<HomePage section="contact" />} />
+                <Route path="/schedule" element={<FestivalPage section="schedule" />} />
                 <Route
                   path="*"
                   element={

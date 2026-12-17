@@ -1,3 +1,4 @@
+import { isMuted, setMuted, onAudioGesture } from '../sound.js';
 import { stations } from './stations.js';
 import layout from './radio.html?raw';
 import './fonts.css';
@@ -68,10 +69,25 @@ export function mountRadio(root, goHome) {
       tone(t + 0.43, 280, 92, 0.15, 0.18);
     }
   }
-  speaker.onclick = () => {
-    audio ??= new AudioContext();
-    audio.resume();
-    on = !on;
+  const gestures = new AbortController();
+  function resume() {
+    if (on && audio?.state === 'suspended') audio.resume().catch(() => {});
+  }
+  function updateSound() {
+    on = !isMuted();
+    if (on) {
+      try {
+        audio ??= new AudioContext();
+      } catch {
+        speaker.disabled = true;
+        on = false;
+        return;
+      }
+      resume();
+    } else {
+      audio?.close();
+      audio = null;
+    }
     speaker.setAttribute('aria-pressed', on);
     speaker.setAttribute('aria-label', on ? 'Mute sound' : 'Enable sound');
     $('#audioIcon').setAttribute(
@@ -79,7 +95,13 @@ export function mountRadio(root, goHome) {
       on ? 'M17 8Q21 12 17 16 M20 5Q26 12 20 19' : 'M17 9L23 15M23 9L17 15',
     );
     jingle();
+  }
+  speaker.onclick = () => {
+    setMuted(on);
+    updateSound();
   };
+  onAudioGesture(speaker, resume, gestures.signal);
+  updateSound();
   function tune(n, silent = false) {
     const i = (n + 9) % 9,
       dir = n > selected ? 1 : -1;
@@ -259,6 +281,7 @@ export function mountRadio(root, goHome) {
   });
   return () => {
     window.removeEventListener('keydown', handleKeys);
+    gestures.abort();
     resize.disconnect();
     if (dialog.open) dialog.close();
     audio?.close();

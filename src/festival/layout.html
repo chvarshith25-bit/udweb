@@ -56,13 +56,12 @@
   ></div>
   <div id="controls" aria-label="Festival home"></div>
   <video
-    muted
     playsinline
     preload="auto"
     aria-label="Aata and Paata. A cricket photograph and a microphone meet on a festival poster."
   ></video>
   <nav>
-    <button id="audio">Sound on</button> <button id="skip">Skip intro ↗</button>
+    <button id="audio">Mute</button> <button id="skip">Skip intro ↗</button>
   </nav>
 </main>
 
@@ -203,15 +202,64 @@
     border-bottom: 1px solid #123f3733;
     padding-bottom: 8px;
   }
-  #endpage footer {
-    background: #142b25;
-    color: #fff2d8;
-    padding: 28px 8%;
+  #contact {
+    background: #123d34;
+    color: #fff1cf;
+    border-top: 8px solid #efaf34;
+  }
+  #contact .eyebrow { color: #ffbcce; }
+  #contact h2 {
+    margin: 12px 0 30px;
+    font: clamp(54px, 9vw, 136px)/1.1 Anton;
+    color: #ffcb52;
+  }
+  #contact address {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 36px;
+  }
+  #contact a {
+    background: #ffeaca;
+    color: #143d34;
+    padding: 18px;
+    font: 700 clamp(16px, 1.5vw, 24px)/1.4 system-ui;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+    box-shadow: 4px 5px #091f1b;
+    mask: radial-gradient(circle at 0 50%, transparent 7px, black 8px),
+          radial-gradient(circle at 100% 50%, transparent 7px, black 8px);
+    mask-composite: intersect;
+  }
+  #contact a:nth-child(2) { background: #ffcb52; }
+  #contact a:nth-child(3) { background: #ffb6c9; }
+  #contact a:is(:hover, :focus-visible) {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    box-shadow: inset 0 0 0 4px #ad1747;
+  }
+  #contact strong {
+    display: flex;
+    justify-content: space-between;
+    border-bottom: 1px dashed;
+    padding-bottom: 10px;
+    margin-bottom: 12px;
+    font: bold 14px mono;
+    letter-spacing: 2px;
+  }
+  #contact .campus {
+    border-top: 1px dashed #fff1cf88;
+    padding-top: 22px;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 20px;
-    font: 14px mono;
+    gap: 16px;
+    font: 14px/1.5 mono;
+  }
+  #toTop { white-space: nowrap; }
+  @media (max-width: 940px) {
+    #contact address { grid-template-columns: 1fr; }
+    #contact .copyblock { padding-inline: 6%; }
   }
 </style>
 <div id="story" hidden>
@@ -360,9 +408,28 @@
       details.
     </details>
   </section>
-  <footer id="contact">
-    Vidya Jyothi Institute of Technology · Hyderabad<button id="toTop">
-      ↑ Home
-    </button>
+  <footer id="contact" aria-labelledby="contact-title">
+    <div class="copyblock">
+      <span class="eyebrow">✳ UDHBHAV 2K27</span>
+      <h2 id="contact-title">CONTACT US</h2>
+      <address>
+        <a href="mailto:udhbhav.media@vjit.ac.in">
+          <strong>EMAIL <span aria-hidden="true">↗</span></strong>
+          udhbhav.media@vjit.ac.in
+        </a>
+        <a href="tel:+919866693396">
+          <strong>PHONE <span aria-hidden="true">↗</span></strong>
+          +91 98666 93396
+        </a>
+        <a href="https://www.instagram.com/udhbhav.vjit/" target="_blank" rel="noopener noreferrer">
+          <strong>INSTAGRAM <span aria-hidden="true">↗</span></strong>
+          @udhbhav.vjit
+        </a>
+      </address>
+      <div class="campus">
+        Vidya Jyothi Institute of Technology · Hyderabad
+        <button id="toTop">↑ Home</button>
+      </div>
+    </div>
   </footer>
 </div>

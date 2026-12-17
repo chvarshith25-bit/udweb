@@ -15,3 +15,5 @@ The poster and /contact share a ticket-style footer with festival email, WhatsAp
 When autoplay is blocked, the intro shows Unmute and a single tap enables audio without restarting the film.
 
 The shared return transition stamps the festival wordmark onto a printed sunburst. Sports and Cultural keep their own entry animations and both return via the same paper sweep.
+
+Gallery and Previous Sponsors retain automatic scrolling without separate Pause buttons.

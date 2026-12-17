@@ -253,8 +253,7 @@ export function mountFestival(root, playIntro, openCategory, section) {
     'Group portrait indoors',
     'Cricket teams on the field',
   ];
-  const lines = $('.lines'),
-    bigPhoto = $('#big');
+  const bigPhoto = $('#big');
   let photoIndex = 0;
   function selectPhoto(i) {
     photoIndex = (i + photos.length) % photos.length;
@@ -298,12 +297,6 @@ export function mountFestival(root, playIntro, openCategory, section) {
         }),
     );
   });
-  function freezeGallery(v) {
-    lines.classList.toggle('hold', v);
-    $('#freeze').textContent = v ? 'Play' : 'Pause';
-  }
-  freezeGallery(reduced.matches);
-  $('#freeze').onclick = () => freezeGallery(!lines.classList.contains('hold'));
   $('#dismiss').onclick = () => bigPhoto.close();
   $('#prevPhoto').onclick = () => selectPhoto(photoIndex - 1);
   $('#nextPhoto').onclick = () => selectPhoto(photoIndex + 1);
@@ -382,13 +375,12 @@ export function mountFestival(root, playIntro, openCategory, section) {
   }));
   const pastPanel = $('#past'),
     win = $('#past .window'),
-    track = $('#past .track'),
-    motionBtn = $('#motion');
+    track = $('#past .track');
   function goPast() {
     pastPanel.scrollIntoView({
       behavior: reduced.matches ? 'instant' : 'smooth',
     });
-    motionBtn.focus({ preventScroll: true });
+    pastPanel.focus({ preventScroll: true });
   }
   $('#pBack').onclick = () => {
     scrollTo({ top: 0, behavior: reduced.matches ? 'instant' : 'smooth' });
@@ -410,51 +402,34 @@ export function mountFestival(root, playIntro, openCategory, section) {
       el.append(img);
       set.append(el);
     }
-    motionBtn.hidden = win.hidden = !set.childElementCount;
+    win.hidden = !set.childElementCount;
     const copy = set.cloneNode(true);
     copy.setAttribute('aria-hidden', 'true');
     track.replaceChildren(set, copy);
   }
-  let paused = reduced.matches,
-    over = false,
-    visible = false,
+  const hover = matchMedia('(hover: hover)');
+  let visible = false,
     last = 0,
     pos = 0;
-  function pause(value) {
-    paused = value;
-    motionBtn.textContent = paused ? 'Play' : 'II Pause';
-  }
   function tick(t) {
-    if (!paused && !over && visible && track.scrollWidth) {
+    if (visible && !reduced.matches && !win.matches(':focus-visible, :active') &&
+        !(hover.matches && win.matches(':hover')) && track.scrollWidth) {
       pos =
         (pos + Math.min(50, t - last) * (innerWidth < 700 ? 0.067 : 0.128)) %
         (track.scrollWidth / 2);
       win.scrollLeft = pos;
+    } else if (visible) {
+      // Resume from the position chosen by a swipe or keyboard scroll.
+      pos = win.scrollLeft;
     }
     last = t;
     ticker = requestAnimationFrame(tick);
   }
-  motionBtn.onclick = () => {
-    pos = win.scrollLeft;
-    pause(!paused);
-  };
-  win.onmouseenter = () => (over = true);
-  win.onmouseleave = () => (over = false);
-  win.onpointerdown = win.onkeydown = () => pause(true);
   const observer = new IntersectionObserver(
     ([r]) => (visible = r.isIntersecting),
   );
   observer.observe(win);
-  reduced.addEventListener(
-    'change',
-    () => {
-      pause(reduced.matches);
-      freezeGallery(reduced.matches);
-    },
-    { signal },
-  );
   renderPins();
-  pause(paused);
   ticker = requestAnimationFrame(tick);
   pastPanel.hidden = !home;
 

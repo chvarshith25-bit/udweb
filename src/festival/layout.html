@@ -104,15 +104,10 @@
   }
   #gallery .heading {
     margin: 0 9% 3vw;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 14px;
   }
   #gallery .eyebrow {
     color: #f6bf3a;
   }
-  #gallery button,
   #big button,
   #endpage button {
     font: bold 14px mono;
@@ -145,6 +140,7 @@
     aspect-ratio: 1.59;
     border: 0;
     border-radius: 6px;
+    background: transparent;
     padding: 0;
     display: block;
     overflow: hidden;
@@ -165,7 +161,21 @@
       transform: translateX(-50%);
     }
   }
-  #gallery .lines:is(.hold, :focus-within) .lane,
+  @media (prefers-reduced-motion: reduce) {
+    #gallery .lines {
+      margin-inline: 0;
+      transform: none;
+    }
+    #gallery .lane {
+      animation: none;
+      width: auto;
+      overflow-x: auto;
+    }
+    #gallery .frames[aria-hidden] {
+      display: none;
+    }
+  }
+  #gallery .lines:focus-within .lane,
   :host:has(#big[open]) .lane {
     animation-play-state: paused;
   }
@@ -274,11 +284,8 @@
   </section>
   <section id="gallery">
     <div class="heading">
-      <div>
-        <span class="eyebrow">━━ GALLERY</span>
-        <h2>MOMENTS IN TIME</h2>
-      </div>
-      <button id="freeze">Pause</button>
+      <span class="eyebrow">━━ GALLERY</span>
+      <h2>MOMENTS IN TIME</h2>
     </div>
     <div class="lines">
       <div class="lane"></div>
@@ -380,13 +387,13 @@
     background: #ffffff19;
   }
 </style>
-<section id="past" aria-label="Previous sponsors">
+<section id="past" tabindex="-1" aria-label="Previous sponsors">
   <small>✳ WITH THANKS TO ✳</small>
   <h2>PREVIOUS SPONSORS</h2>
   <div class="window" tabindex="0" aria-label="Past sponsor list">
     <div class="track"></div>
   </div>
-  <button id="motion"></button><button id="pBack">↑ Home</button>
+  <button id="pBack">↑ Home</button>
 </section>
 <div id="endpage" hidden>
   <section id="faqs" class="copyblock">

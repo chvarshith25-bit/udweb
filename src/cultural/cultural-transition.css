@@ -115,4 +115,41 @@
 }
 .paper-return i:last-child {
   --sheet: #ffefc9;
+  display: grid;
+  place-items: center;
+}
+.paper-return i:last-child::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-conic-gradient(#f5ad30 0deg 8deg, transparent 8deg 18deg);
+  mask-image: radial-gradient(ellipse, transparent 18%, #0009 68%);
+  mix-blend-mode: multiply;
+}
+.festival-stamp {
+  position: relative;
+  width: min(66vw, 98vh, 960px);
+}
+.festival-stamp img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.festival-stamp::before,
+.festival-stamp::after {
+  content: '';
+  position: absolute;
+  inset: -15% -16%;
+  background:
+    radial-gradient(circle at 5% 32%, #cf2467 0.85%, transparent 0.95%),
+    radial-gradient(circle at 87% 90%, #ef5924 0.72%, transparent 0.82%),
+    radial-gradient(circle at 90% 9%, #243c89 0.58%, transparent 0.68%);
+  pointer-events: none;
+}
+.festival-stamp::after {
+  background: linear-gradient(100deg, #cf2467 50%, #ef5924 50%);
+  clip-path: polygon(
+    0 59%, 4% 56%, 5% 45%, 6% 56%, 10% 59%, 6% 62%, 5% 73%, 4% 62%, 0 59%,
+    90% 38%, 94% 35%, 95% 24%, 96% 35%, 100% 38%, 96% 41%, 95% 52%, 94% 41%, 90% 38%
+  );
 }

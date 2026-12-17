@@ -133,8 +133,15 @@ export default function PageTransitionProvider({ children }) {
     <div ref={overlay} className="transition-overlay" data-theme={theme} aria-hidden="true">
       <SportsTransition/>
       <CulturalTransition/>
-      <div className="paper-return"><i/><i/><i/></div>
-
+      <div className="paper-return">
+        <i />
+        <i />
+        <i>
+          <span className="festival-stamp">
+            <img src="/festival/word.webp" width="1620" height="610" alt="" />
+          </span>
+        </i>
+      </div>
     </div>
     <span className="sr-only" role="status" aria-live="polite">{busy ? `Opening ${theme}` : ''}</span>
   </TransitionContext.Provider>;

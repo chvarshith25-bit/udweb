@@ -22,6 +22,12 @@ export function coverPage(overlay, shell, theme, trigger, onCovered) {
       overlay.querySelectorAll('.paper-return i'),
       { yPercent: 110 },
       { yPercent: 0, duration: 0.37, stagger: 0.065, ease: 'power3.inOut' },
+    )
+    .fromTo(
+      overlay.querySelector('.festival-stamp'),
+      { scale: 1.45, rotation: 2, opacity: 0 },
+      { scale: 1, rotation: 8, opacity: 1, duration: 0.26, ease: 'back.out(1.6)' },
+      0.3,
     );
 }
 export function revealPage(overlay, theme, onRevealed) {
@@ -33,6 +39,7 @@ export function revealPage(overlay, theme, onRevealed) {
       yPercent: -110,
       duration: 0.36,
       stagger: -0.05,
+      delay: 0.12,
       ease: 'power3.inOut',
     });
 }
